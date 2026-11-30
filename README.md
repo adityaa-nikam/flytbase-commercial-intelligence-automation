@@ -1,6 +1,6 @@
 # FlytBase Commercial Intelligence & Proposal System
 
-A research-led blueprint for turning enterprise signals into evidence-backed autonomous drone deployment briefs—cutting modeled prospecting tool spend by **~97.5%** (`$15.50` vs. `$610.01` per 1,000 raw records) while gating every proposal behind deterministic checks, source citations, and human approval.
+A research-led blueprint for turning enterprise signals into evidence-backed autonomous drone deployment briefs—modeling **`$15.50`** in lean prospecting tool spend vs. **`$610.01`** for an illustrative naive workflow (~97.5% lower in the draft simulation, not strictly apples-to-apples) while gating every proposal behind deterministic checks, source citations, and human approval.
 
 > **Status:** Design & simulation blueprint (`Nov 2026` pricing snapshot). Product compatibility, funnel rates, and unit costs are modeled hypotheses requiring primary-source verification and pilot calibration before production use.
 
@@ -12,15 +12,13 @@ A research-led blueprint for turning enterprise signals into evidence-backed aut
 
 ```mermaid
 flowchart LR
-    R["1,000 Raw Records"] --> S0["0. Dedup & Exclude<br/>750"]
+    R["1,000 Raw"] --> S0["0. Dedup & Exclude<br/>750"]
     S0 --> S1["1–2. Search & Extract<br/>750 domains"]
     S1 --> S3["3. Deterministic Gate<br/>375 candidates"]
     S3 --> S4["4. Economy LLM<br/>150 qualified"]
-    S4 --> S5["5. Contact Enrich<br/>300 contacts"]
-    S4 --> S6["6. Tier-A Briefs<br/>25 drafts"]
-    S5 --> H{"5-Gate Human<br/>Approval"}
-    S6 --> H
-    H --> OUT["Approved Outreach"]
+    S4 -->|"Human review"| S5["5. Contact Enrich<br/>300 contacts"]
+    S5 --> S6["6. Tier-A Briefs<br/>25 drafts"]
+    S6 -->|"5-Gate Approval"| OUT["Approved Outreach"]
 ```
 
 **Reference Stack:** `Postgres / Supabase` (canonical state & audit logs) · `Object Storage` (page snapshots) · `TTL Cache` (search & text) · `n8n` (orchestration & retries) · `Git` (schemas, rules & evals).
@@ -35,8 +33,8 @@ flowchart LR
 | **1** | Targeted Search Discovery | Up to `750` queries | Domain-scoped vertical queries cached by domain + date | [`stage-1`](pipeline/stage-1-search-discovery.md) |
 | **2** | Selective Fetch & Extraction | `750` (`15%` JS fallback) | Allowlisted pages only, boilerplate strip, no auth bypass | [`stage-2`](pipeline/stage-2-fetch-and-extraction.md) |
 | **3** | Deterministic Qualification | `750 → 375` | Versioned positive/negative rules before any LLM spend | [`stage-3`](pipeline/stage-3-deterministic-qualification.md) |
-| **4** | Economy-Model Classification | `375 → 150` (`25` Tier-A) | Strict JSON, explainable `0–100` score, `unknown` if unsupported | [`stage-4`](pipeline/stage-4-economy-llm-classification.md) |
-| **5** | Late-Stage Contact Enrichment | `150` → `300` contacts | Tier-B email-only; Tier-A mobile only when justified + opt-out check | [`stage-5`](pipeline/stage-5-contact-enrichment.md) |
+| **4** | Economy-Model Classification | `375 → 150` (`25` Tier-A, `125` Tier-B) | Strict JSON, explainable `0–100` score, `unknown` if unsupported | [`stage-4`](pipeline/stage-4-economy-llm-classification.md) |
+| **5** | Late-Stage Contact Enrichment | `150` → `300` contacts | Human-reviewed accounts only; Tier-B email-only; Tier-A mobile if justified + opt-out check | [`stage-5`](pipeline/stage-5-contact-enrichment.md) |
 | **6** | Tier-A Proposal Synthesis | Up to `25` briefs | 10-section SE brief; zero invented compatibility or ROI | [`stage-6`](pipeline/stage-6-proposal-synthesis.md) |
 
 ---
@@ -109,5 +107,5 @@ Starting hypotheses from [`docs/01-industry-deployment-matrix.md`](docs/01-indus
 1. Populate [`templates/evidence-register.csv`](templates/evidence-register.csv) with primary-source product, hardware, integration, and pricing records.
 2. Build Stages 0–3 and benchmark deterministic precision/recall on a labeled vertical sample.
 3. Add Stage 4 economy classification using [`schemas/account-record.schema.json`](schemas/account-record.schema.json) and audit against human labels.
-4. Enable Stage 5–6 enrichment and [`schemas/proposal-record.schema.json`](schemas/proposal-record.schema.json) briefs behind the 5 human review gates.
+4. Enable Stage 5 enrichment for human-reviewed accounts and Stage 6 [`schemas/proposal-record.schema.json`](schemas/proposal-record.schema.json) briefs behind the 5 human review gates.
 5. Run a 20-account pilot, replace assumptions in [`models/cost-model-assumptions.csv`](models/cost-model-assumptions.csv) with observed metrics, and verify exit criteria.
