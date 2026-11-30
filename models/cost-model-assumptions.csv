@@ -1,0 +1,14 @@
+stage,metric,assumption_value,unit,modeled_cost_usd,verification_status,notes
+0,raw_records,1000,records,0,hypothesis,Input batch size
+0,exclusion_rate,0.25,fraction,0,hypothesis,Validate on labeled sample
+1,search_queries,750,queries,0.225,unverified,Assumes USD 0.0003 per query
+2,js_fallback_rate,0.15,fraction,0,hypothesis,Validate observed extraction rate
+2,apify_pages,112.5,pages,0.5625,unverified,Assumes USD 0.005 per fallback page
+3,deterministic_rejection_rate,0.50,fraction,0,hypothesis,Measure precision and recall
+4,tier1_candidates,375,accounts,0.0703,unverified,Token and model-price estimate from draft
+4,tier1_pass_rate,0.40,fraction,0,hypothesis,Validate with human labels
+5,tier_b_accounts,125,accounts,5.00,unverified,250 modeled credits at USD 0.02 each
+5,tier_a_accounts,25,accounts,9.00,unverified,450 modeled credits at USD 0.02 each
+6,tier2_proposals,25,proposals,0.6375,unverified,Illustrative model price and token budget
+all,clay_routine_spend,0,USD,0,hypothesis,Exception-only use excluded from model
+all,modeled_total,1000,batch,15.4953,derived,Tool-cost estimate only; excludes operating and human costs

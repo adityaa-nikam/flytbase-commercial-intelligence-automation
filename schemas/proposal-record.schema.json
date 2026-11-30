@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/proposal-record.schema.json",
+  "title": "Deployment Proposal Draft",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "account_id",
+    "status",
+    "problem_hypothesis",
+    "architecture_hypothesis",
+    "risks",
+    "review_gates"
+  ],
+  "properties": {
+    "proposal_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "research_review",
+        "engineering_review",
+        "security_review",
+        "commercial_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "problem_hypothesis": {
+      "type": "string"
+    },
+    "architecture_hypothesis": {
+      "type": "object",
+      "properties": {
+        "aircraft": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dock": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fleet_platform": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "analytics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deployment_environment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "kpi_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "baseline": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "target": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "measurement_method": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "discovery_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_gates": {
+      "type": "object",
+      "properties": {
+        "research": {
+          "type": "boolean"
+        },
+        "solutions_engineering": {
+          "type": "boolean"
+        },
+        "security_privacy": {
+          "type": "boolean"
+        },
+        "regulatory_operations": {
+          "type": "boolean"
+        },
+        "commercial": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/account-record.schema.json",
+  "title": "Enterprise Account Record",
+  "type": "object",
+  "required": [
+    "account_id",
+    "company_name",
+    "domain",
+    "record_status",
+    "evidence"
+  ],
+  "properties": {
+    "account_id": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "geography": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vertical": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sub_vertical": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_status": {
+      "enum": [
+        "new",
+        "researching",
+        "qualified",
+        "rejected",
+        "suppressed",
+        "approved_for_review"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "unassigned"
+      ]
+    },
+    "icp_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "operational_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "use_case_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "possible_integrations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclusion_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "claim",
+          "verification_status"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "accessed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "verification_status": {
+            "enum": [
+              "verified_primary",
+              "verified_customer",
+              "verified_third_party",
+              "partially_verified",
+              "hypothesis",
+              "unverified",
+              "contradicted"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
